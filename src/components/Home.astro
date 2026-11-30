@@ -4,6 +4,7 @@ import type { Lang } from '../data/types';
 import { profile } from '../data/profile';
 import { projects, projectName } from '../data/projects';
 import { papers, awards } from '../data/papers';
+import { education } from '../data/education';
 import { events } from '../data/events';
 import { t, formatMonth, localePath } from '../i18n/ui';
 import { getPosts } from '../i18n/blog';
@@ -83,6 +84,25 @@ const sortedEvents = [...events].sort((a, b) => b.date.localeCompare(a.date));
       <p class="rail-empty" id="projects-empty" hidden>{ui.noProjects}</p>
     </div>
     <GitHubActivity lang={lang} />
+  </Section>
+
+  <Section id="education" title={ui.sections.education}>
+    <ul class="education">
+      {
+        education.map((e) => (
+          <li class="card edu">
+            <img class="edu-logo" src={e.logo} alt="" width="48" height="48" loading="lazy" />
+            <div>
+              <h3>{e.degree[lang]}</h3>
+              <p>{e.school[lang]}</p>
+              <p class="muted edu-dates">
+                {formatMonth(e.start, lang)} – {e.end ? formatMonth(e.end, lang) : ui.education.present}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </Section>
 
   <Section id="stack" title={ui.sections.stack}>

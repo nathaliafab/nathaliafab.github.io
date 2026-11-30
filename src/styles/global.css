@@ -518,6 +518,16 @@ a:hover { color: var(--accent); }
   .event-date { grid-column: 1 / -1; }
 }
 
+/* Formação acadêmica */
+.education { display: grid; gap: 0.9rem; }
+.edu { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem; }
+.edu > div { min-width: 0; }
+.edu h3 { font-size: 1.2rem; }
+.edu p { margin: 0; font-size: 1rem; }
+.edu-dates { font-family: var(--font-ui); font-size: 0.6rem !important; line-height: 1.8; }
+.edu-logo { display: block; width: 3rem; height: 3rem; image-rendering: pixelated; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink-soft); }
+.edu svg { width: 1em; height: 1em; vertical-align: -0.1em; }
+
 .post-list { display: grid; gap: 1.1rem; }
 .post-list li { padding: 0.9rem 1.2rem; margin: var(--px); background: var(--box); box-shadow: var(--frame); }
 .post-list a { font-size: 1.25rem; }
