@@ -53,6 +53,17 @@ export const projects: Project[] = [
       en: 'Personal project',
     },
     tags: ['C', '3DS Homebrew', 'Kindle', 'KOReader', 'Docker', 'Make'],
+    captions: {
+      'connecting': { pt: 'Conectando ao Kindle', en: 'Connecting to the Kindle' },
+      'kindle-folders': { pt: 'Pastas do Kindle', en: 'Kindle folders' },
+      'kindle-book-details': { pt: 'Detalhes do livro no Kindle', en: 'Book details on the Kindle' },
+      'book-cover-on-both-devices': { pt: 'Livro presente nos dois aparelhos', en: 'Book on both devices' },
+      '3ds-library': { pt: 'Biblioteca do 3DS', en: '3DS library' },
+      'carry-progress-dialog': { pt: 'Levar o progresso de leitura', en: 'Carrying over reading progress' },
+      'transfer-queue': { pt: 'Fila de transferência', en: 'Transfer queue' },
+      'choose-progress': { pt: 'Escolha de qual progresso manter', en: 'Choosing which progress to keep' },
+      'progress-not-paginated': { pt: 'Aviso: livro ainda não paginado no 3DSlibris', en: 'Warning: book not yet paginated in 3DSlibris' },
+    },
     links: { repo: 'https://github.com/nathaliafab/book-bridge-3ds' },
   },
   {
