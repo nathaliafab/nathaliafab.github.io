@@ -7,7 +7,7 @@ import wordlex86 from '../assets/projects/wordlex86.png';
 import fantasylab from '../assets/projects/fantasylab.png';
 import letterboxcin from '../assets/projects/letterboxcin.png';
 import controlegastos from '../assets/projects/controlegastos.png';
-import sastarticle from '../assets/projects/sast-article-latex.png';
+import articlelatex from '../assets/projects/article-latex.png';
 import pysmat from '../assets/projects/pysmat.png';
 import proftest from '../assets/projects/proftest.png';
 import vfoods from '../assets/projects/vfoods.png';
@@ -17,6 +17,7 @@ import embuscadofree from '../assets/projects/embuscadofree.png';
 import mlp from '../assets/projects/mlp.png';
 import covid19 from '../assets/projects/covid19.png';
 import bayesdiabetes from '../assets/projects/bayesdiabetes.png';
+import bookbridge3ds from '../assets/projects/bookbridge3ds.png';
 
 export interface Project {
   id: string;
@@ -29,7 +30,7 @@ export interface Project {
   tags: string[];
   /** Contexto (hackathon, disciplina...) */
   context?: L;
-  links: { repo: string; demo?: string; /** Segundo repositório, quando o projeto tem dois */ repo2?: { label: string; url: string } };
+  links: { repo: string; demo?: string; /** Segundo repositório, quando o projeto tem dois */ repo2?: { label: string; url: string }; /** Segunda demo, quando o projeto tem duas */ demo2?: { label: string; url: string } };
   /** Legendas das fotos extras em src/assets/projects/<id>/, pelo nome do arquivo sem o número e a extensão. */
   captions?: Record<string, L>;
 }
@@ -38,6 +39,22 @@ export const projectName = (p: Project, lang: Lang) => (typeof p.name === 'strin
 
 // Para adicionar um projeto: coloque a capa em src/assets/projects/, importe acima e copie um item abaixo.
 export const projects: Project[] = [
+  {
+    id: 'book-bridge-3ds',
+    name: 'Book Bridge 3DS',
+    year: '2026',
+    image: bookbridge3ds,
+    description: {
+      pt: 'Aplicativo homebrew para Nintendo 3DS que troca livros e progresso de leitura com um Kindle com jailbreak pelo Wi-Fi, sem computador no meio. Pelo 3DS dá para navegar na biblioteca do Kindle, copiar, mover e apagar livros e levar a posição de leitura de EPUBs. Conecta por QR code, fixa a impressão digital do certificado HTTPS, confere cada transferência com SHA-256 e guarda o token criptografado. Compila em Docker.',
+      en: "Homebrew app for the Nintendo 3DS that exchanges books and reading progress with a jailbroken Kindle over Wi-Fi, with no computer in the middle. From the 3DS you can browse the Kindle library, copy, move and delete books and carry over the reading position of EPUBs. It connects by QR code, pins the HTTPS certificate fingerprint, verifies every transfer with SHA-256 and stores the token encrypted. Builds in Docker.",
+    },
+    context: {
+      pt: 'Projeto pessoal',
+      en: 'Personal project',
+    },
+    tags: ['C', '3DS Homebrew', 'Kindle', 'KOReader', 'Docker', 'Make'],
+    links: { repo: 'https://github.com/nathaliafab/book-bridge-3ds' },
+  },
   {
     id: 'peneiria',
     name: 'peneir.IA',
@@ -124,20 +141,25 @@ export const projects: Project[] = [
     links: { repo: 'https://github.com/nathaliafab/controle-gastos' },
   },
   {
-    id: 'sast-article-latex',
-    name: 'sast-article-latex',
-    year: '2025',
-    image: sastarticle,
+    id: 'article-latex',
+    name: 'article-latex',
+    year: '2026',
+    image: articlelatex,
     description: {
-      pt: 'O artigo tratado como código: ambiente em Docker, Makefile com build, modo watch e corretor ortográfico PT-BR/EN-US, e GitHub Actions que compila o PDF a cada push, publica uma release com o PDF anexado ao criar uma tag e monta o changelog a partir das pull requests organizadas por labels.',
-      en: "The paper treated like code: Docker environment, a Makefile with build, watch mode and PT-BR/EN-US spell checking, and GitHub Actions that compile the PDF on every push, publish a release with the PDF attached when a tag is created and build the changelog from pull requests organized by labels.",
+      pt: 'Meus artigos tratados como código: ambiente em Docker, Makefile com build, modo watch e corretor ortográfico PT-BR/EN-US, e GitHub Actions que compilam o PDF a cada push, publicam uma release com o PDF anexado ao criar uma tag e montam o changelog a partir das pull requests organizadas por labels.',
+      en: "My papers treated like code: Docker environment, a Makefile with build, watch mode and PT-BR/EN-US spell checking, and GitHub Actions that compile the PDF on every push, publish a release with the PDF attached when a tag is created and build the changelog from pull requests organized by labels.",
     },
     context: {
-      pt: 'Fonte em LaTeX do artigo publicado no SAST 2025',
-      en: 'LaTeX source of the paper published at SAST 2025',
+      pt: 'Fontes em LaTeX dos meus artigos científicos',
+      en: 'LaTeX sources of my research papers',
     },
     tags: ['LaTeX', 'Docker', 'GitHub Actions', 'Make', 'CI/CD'],
-    links: { repo: 'https://github.com/nathaliafab/sast-article-latex', demo: 'https://sol.sbc.org.br/index.php/sast/article/view/36879' },
+    links: {
+      repo: 'https://github.com/nathaliafab/sast-article-latex',
+      repo2: { label: 'jserd-article-latex', url: 'https://github.com/nathaliafab/jserd-article-latex' },
+      demo: 'https://doi.org/10.5753/sast.2025.13826',
+      demo2: { label: 'Demo 2', url: 'https://doi.org/10.5753/jserd.2026.7565' },
+    },
   },
   {
     id: 'pysmat',

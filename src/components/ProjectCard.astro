@@ -65,6 +65,11 @@ const dialogId = `dialog-${project.id}`;
           <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {ui.demo}
         </a>
       )}
+      {project.links.demo2 && (
+        <a class="btn" href={project.links.demo2.url} target="_blank" rel="noopener">
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {project.links.demo2.label}
+        </a>
+      )}
     </p>
   </div>
 
@@ -135,6 +140,11 @@ const dialogId = `dialog-${project.id}`;
           {project.links.demo && (
             <a class="btn" href={project.links.demo} target="_blank" rel="noopener">
               <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {ui.demo}
+            </a>
+          )}
+          {project.links.demo2 && (
+            <a class="btn" href={project.links.demo2.url} target="_blank" rel="noopener">
+              <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {project.links.demo2.label}
             </a>
           )}
         </p>
