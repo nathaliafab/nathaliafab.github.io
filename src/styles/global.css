@@ -584,6 +584,17 @@ a:hover { color: var(--accent); }
 .link-list svg { width: 1rem; height: 1rem; flex: none; }
 .link-list-title { margin: 1.1rem 0 0; font-family: var(--font-ui); font-size: 0.55rem; text-transform: uppercase; color: var(--muted); }
 
+/* Linguagens mais usadas (GitHub) */
+.activity-langs { margin-top: 1.2rem; padding-top: 1rem; border-top: 2px dashed var(--ink-soft); }
+.activity-langs h4 { font-family: var(--font-ui); font-size: 0.6rem; line-height: 1.5; text-transform: uppercase; color: var(--accent); }
+.activity-langs p { margin: 0.3rem 0 0.7rem; font-size: 0.95rem; }
+.lang-bar { display: flex; height: 0.8rem; border: 2px solid var(--ink); }
+.lang-bar i, .lang-list i { display: inline-block; background: var(--c); }
+.lang-list { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.6rem; font-size: 0.95rem; }
+.lang-list i { width: 0.7rem; height: 0.7rem; border: 1px solid var(--ink); }
+.lang-0 { --c: #c4302b; } .lang-1 { --c: #2450c8; } .lang-2 { --c: #e0a020; }
+.lang-3 { --c: #2f9e44; } .lang-4 { --c: #8a4fd0; } .lang-5 { --c: #5a6470; }
+
 /* ==========================================================================
    Contato
    ========================================================================== */

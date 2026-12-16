@@ -10,7 +10,6 @@ const jsonLd = {
   name: profile.name,
   jobTitle: profile.role[lang],
   url: new URL('/', Astro.site).href,
-  email: `mailto:${profile.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Recife', addressRegion: 'PE', addressCountry: 'BR' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Federal University of Pernambuco' },
   sameAs: [profile.links.github, profile.links.linkedin, profile.links.orcid, profile.links.lattes],

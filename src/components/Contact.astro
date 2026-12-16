@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { Lang } from '../data/types';
-import { profile } from '../data/profile';
+import { profile, emailB64, cvUrl } from '../data/profile';
 import { t } from '../i18n/ui';
 import Section from './Section.astro';
 
@@ -9,8 +9,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = t(lang);
 
+const cv = cvUrl(lang);
 const items = [
-  { key: 'email', label: profile.email, href: `mailto:${profile.email}`, icon: 'lucide:mail' },
+  { key: 'email', label: '', href: '#contact', icon: 'lucide:mail' },
   { key: 'linkedin', label: 'linkedin.com/in/nathaliafab', href: profile.links.linkedin, icon: 'fa6-brands:linkedin-in' },
   { key: 'github', label: 'github.com/nathaliafab', href: profile.links.github, icon: 'fa6-brands:github' },
 ] as const;
@@ -25,10 +26,21 @@ const items = [
           <a href={i.href} data-contact-open={i.key === 'email' ? '' : undefined} rel={i.key === 'email' ? undefined : 'noopener'} target={i.key === 'email' ? undefined : '_blank'}>
             <Icon name={i.icon} aria-hidden="true" />
             <span class="contact-kind">{ui.social[i.key]}</span>
-            <span class="contact-label">{i.label}</span>
+            <span class="contact-label" data-email-text={i.key === 'email' ? emailB64 : undefined}>{i.label}</span>
           </a>
         </li>
       ))
+    }
+    {
+      cv && (
+        <li>
+          <a href={cv} target="_blank" rel="noopener" download>
+            <Icon name="lucide:file-down" aria-hidden="true" />
+            <span class="contact-kind">{ui.cv}</span>
+            <span class="contact-label">PDF</span>
+          </a>
+        </li>
+      )
     }
   </ul>
 </Section>

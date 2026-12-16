@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { Lang } from '../data/types';
-import { profile } from '../data/profile';
+import { emailB64 } from '../data/profile';
 import { t } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -14,7 +14,7 @@ const m = ui.contactModal;
   class="contact-dialog"
   id="contact-dialog"
   aria-labelledby="contact-dialog-title"
-  data-email={profile.email}
+  data-email-b64={emailB64}
   data-need={m.needMessage}
   data-copied={m.copied}
 >
@@ -25,7 +25,7 @@ const m = ui.contactModal;
         <Icon name="lucide:x" aria-hidden="true" />
       </button>
     </header>
-    <p class="muted contact-to">{m.to}: <strong>{profile.email}</strong></p>
+    <p class="muted contact-to">{m.to}: <strong data-email-text={emailB64}></strong></p>
 
     <label>
       <span>{m.name}</span>
@@ -56,13 +56,18 @@ const m = ui.contactModal;
 </dialog>
 
 <script>
+  // Preenche o e-mail na tela só no navegador (não fica em texto puro no HTML)
+  document.querySelectorAll<HTMLElement>('[data-email-text]').forEach((el) => {
+    el.textContent = atob(el.dataset.emailText!);
+  });
+
   const dialog = document.getElementById('contact-dialog') as HTMLDialogElement | null;
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
 
   if (dialog && form) {
     const status = document.getElementById('contact-status')!;
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
-    const to = dialog.dataset.email!;
+    const to = atob(dialog.dataset.emailB64!);
 
     const compose = () => {
       const name = field('name').value.trim();

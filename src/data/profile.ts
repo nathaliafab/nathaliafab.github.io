@@ -1,4 +1,5 @@
-import type { L } from './types';
+import { existsSync } from 'node:fs';
+import type { L, Lang } from './types';
 
 export const profile = {
   name: 'Nathalia Barbosa',
@@ -42,3 +43,10 @@ export const profile = {
     cin: 'https://www.cin.ufpe.br/~nfab/',
   },
 };
+
+/** E-mail em base64: não aparece em texto puro no HTML (um script o decodifica no navegador). */
+export const emailB64 = btoa(profile.email);
+
+/** Currículo: coloque public/cv-pt.pdf e/ou public/cv-en.pdf (ou só public/cv.pdf). Sem arquivo, o botão não aparece. */
+export const cvUrl = (lang: Lang) =>
+  [`/cv-${lang}.pdf`, '/cv.pdf'].find((u) => existsSync(`public${u}`)) ?? null;

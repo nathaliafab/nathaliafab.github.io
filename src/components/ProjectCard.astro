@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
 import type { Lang } from '../data/types';
@@ -25,7 +25,14 @@ const extras = Object.entries(gallery)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([path, mod]) => ({ src: mod.default, caption: caption(path) }));
 
-const slides = [{ src: project.image, caption: `${ui.projectCover} ${name}` }, ...extras];
+const rawSlides = [{ src: project.image, caption: `${ui.projectCover} ${name}` }, ...extras];
+// Só URLs já otimizadas; o HTML das imagens da galeria é montado quando o modal abre
+const slides = await Promise.all(
+  rawSlides.map(async (s) => {
+    const [big, thumb] = await Promise.all([getImage({ src: s.src, width: 1200 }), getImage({ src: s.src, width: 160 })]);
+    return { src: big.src, w: big.attributes.width, h: big.attributes.height, thumb: thumb.src, caption: s.caption };
+  }),
+);
 const extraLinks = [project.links.repo2, project.links.demo2].filter((l) => l !== undefined);
 const dialogId = `dialog-${project.id}`;
 ---
@@ -66,17 +73,9 @@ const dialogId = `dialog-${project.id}`;
 
   <dialog class="project-dialog" id={dialogId} aria-label={name}>
     <div class="dialog-grid">
-      <div class="gallery">
+      <div class="gallery" data-slides={JSON.stringify(slides)}>
         <div class="gallery-stage">
-          <div class="gallery-track">
-            {
-              slides.map((s) => (
-                <div class="gallery-slide" data-caption={s.caption}>
-                  <Image src={s.src} alt={s.caption} widths={[800, 1200]} sizes="(min-width: 60rem) 40rem, 90vw" loading="lazy" decoding="async" />
-                </div>
-              ))
-            }
-          </div>
+          <div class="gallery-track"></div>
           {
             slides.length > 1 && (
               <>
@@ -94,19 +93,7 @@ const dialogId = `dialog-${project.id}`;
           {slides.length > 1 && <span class="gallery-count">1/{slides.length}</span>}
           <span class="gallery-text">{slides[0].caption}</span>
         </p>
-        {
-          slides.length > 1 && (
-            <ul class="gallery-thumbs">
-              {slides.map((s, i) => (
-                <li>
-                  <button type="button" data-index={i} aria-label={`${i + 1}/${slides.length} ${s.caption}`} aria-current={i === 0 ? 'true' : undefined}>
-                    <Image src={s.src} alt="" width={160} loading="lazy" decoding="async" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        {slides.length > 1 && <ul class="gallery-thumbs"></ul>}
       </div>
 
       <div class="dialog-info">
@@ -162,7 +149,11 @@ const dialogId = `dialog-${project.id}`;
 
     const opener = target.closest<HTMLElement>('[data-open]');
     if (opener) {
-      (document.getElementById(opener.dataset.open!) as HTMLDialogElement | null)?.showModal();
+      const dlg = document.getElementById(opener.dataset.open!) as HTMLDialogElement | null;
+      if (dlg) {
+        buildGallery(dlg.querySelector<HTMLElement>('.gallery'));
+        dlg.showModal();
+      }
       return;
     }
 
@@ -182,22 +173,52 @@ const dialogId = `dialog-${project.id}`;
     if (thumb) track.scrollTo({ left: Number(thumb.dataset.index) * track.clientWidth, behavior: 'smooth' });
   });
 
-  // Mantém contador, legenda e miniatura ativa em sincronia com o scroll
-  document.querySelectorAll<HTMLElement>('.gallery-track').forEach((track) => {
-    const root = track.closest('.gallery')!;
-    const slides = track.querySelectorAll<HTMLElement>('.gallery-slide');
+  type Slide = { src: string; w?: number; h?: number; thumb: string; caption: string };
+
+  // Monta slides e miniaturas na primeira abertura do modal e mantém contador,
+  // legenda e miniatura ativa em sincronia com o scroll
+  const buildGallery = (root: HTMLElement | null) => {
+    if (!root?.dataset.slides) return;
+    const slides: Slide[] = JSON.parse(root.dataset.slides);
+    delete root.dataset.slides;
+    const track = root.querySelector<HTMLElement>('.gallery-track')!;
+    const thumbs = root.querySelector<HTMLElement>('.gallery-thumbs');
+    const img = (src: string, alt: string, w?: number, h?: number) => {
+      const el = document.createElement('img');
+      Object.assign(el, { src, alt, loading: 'lazy', decoding: 'async' });
+      if (w && h) { el.width = w; el.height = h; }
+      return el;
+    };
+    slides.forEach((s, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'gallery-slide';
+      slide.dataset.caption = s.caption;
+      slide.append(img(s.src, s.caption, s.w, s.h));
+      track.append(slide);
+      if (thumbs) {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.index = String(i);
+        b.setAttribute('aria-label', `${i + 1}/${slides.length} ${s.caption}`);
+        if (i === 0) b.setAttribute('aria-current', 'true');
+        b.append(img(s.thumb, ''));
+        li.append(b);
+        thumbs.append(li);
+      }
+    });
+    const count = root.querySelector('.gallery-count');
+    const text = root.querySelector('.gallery-text');
     track.addEventListener('scroll', () => {
       const i = Math.round(track.scrollLeft / track.clientWidth);
-      const count = root.querySelector('.gallery-count');
       if (count) count.textContent = `${i + 1}/${slides.length}`;
-      const text = root.querySelector('.gallery-text');
-      if (text) text.textContent = slides[i]?.dataset.caption ?? '';
+      if (text) text.textContent = slides[i]?.caption ?? '';
       root.querySelectorAll('.gallery-thumbs button').forEach((b, k) => {
         if (k === i) b.setAttribute('aria-current', 'true');
         else b.removeAttribute('aria-current');
       });
     }, { passive: true });
-  });
+  };
 
   // Teclado: setas navegam no carrossel do modal aberto
   document.addEventListener('keydown', (e) => {

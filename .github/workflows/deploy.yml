@@ -26,6 +26,8 @@ jobs:
 
       - name: Install, check, build and upload
         uses: withastro/action@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           node-version: 22
 

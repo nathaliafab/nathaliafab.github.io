@@ -29,6 +29,7 @@ const ui = t(lang);
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.role[lang]}`;
 const metaDescription = description ?? profile.description[lang];
 const canonical = new URL(localePath(path, bilingual ? lang : 'en'), Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
 const otherLang: Lang = lang === 'pt' ? 'en' : 'pt';
 const altHref = bilingual ? localePath(path, otherLang) : null;
 const hasBlog = (await getPosts()).length > 0;
@@ -59,7 +60,11 @@ const hasBlog = (await getPosts()).length > 0;
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#8ad54a" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#5f5aa0" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />

@@ -18,6 +18,23 @@ try {
   if (res.ok) days = ((await res.json()) as { contributions: Day[] }).contributions;
 } catch {}
 
+// Linguagens e estrelas dos repositórios públicos próprios (sem forks). Falhou? Só omite o bloco.
+interface Repo { language: string | null; fork: boolean; stargazers_count: number }
+let repos: Repo[] = [];
+try {
+  const token = import.meta.env.GITHUB_TOKEN ?? process.env.GITHUB_TOKEN;
+  const res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&type=owner`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    signal: AbortSignal.timeout(8000),
+  });
+  if (res.ok) repos = ((await res.json()) as Repo[]).filter((r) => !r.fork);
+} catch {}
+const counts = new Map<string, number>();
+for (const r of repos) if (r.language) counts.set(r.language, (counts.get(r.language) ?? 0) + 1);
+const langTotal = [...counts.values()].reduce((a, b) => a + b, 0);
+const topLangs = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, n], i) => ({ name, pct: (n / langTotal) * 100, i }));
+const stars = repos.reduce((s, r) => s + r.stargazers_count, 0);
+
 const total = days.reduce((sum, d) => sum + d.count, 0);
 
 // Sequência atual: conta para trás; se hoje ainda está zerado, começa de ontem
@@ -83,6 +100,21 @@ const fmt = new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en');
         {[0, 1, 2, 3, 4].map((l) => <span class={`day l${l}`} />)}
         {ui.activity.more}
       </div>
+
+      {
+        topLangs.length > 0 && (
+          <div class="activity-langs">
+            <h4>{ui.activity.languages}</h4>
+            <p class="muted">{ui.activity.repos(repos.length, stars)}</p>
+            <div class="lang-bar" aria-hidden="true">
+              {topLangs.map((l) => <i class={`lang-${l.i}`} style={`width:${l.pct}%`} />)}
+            </div>
+            <ul class="lang-list">
+              {topLangs.map((l) => <li><i class={`lang-${l.i}`} /> {l.name} <span class="muted">{Math.round(l.pct)}%</span></li>)}
+            </ul>
+          </div>
+        )
+      }
     </div>
   )
 }
