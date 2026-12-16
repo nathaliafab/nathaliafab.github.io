@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [
     icon(),
     sitemap({
+      filter: (page) => !/\/cv\/?$/.test(page),
       i18n: { defaultLocale: 'en', locales: { en: 'en', pt: 'pt-BR' } },
     }),
   ],

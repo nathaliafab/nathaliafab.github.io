@@ -6,7 +6,7 @@ import { stack, rows } from '../data/stack';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const used = new Set(rows.flatMap((r) => r.names));
-const others = stack.flatMap((g) => g.items).filter((i) => !used.has(i.name));
+const others = stack.filter((i) => !used.has(i.name));
 const label = lang === 'pt' ? 'Também uso' : 'Also use';
 ---
 

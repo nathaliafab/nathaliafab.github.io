@@ -28,6 +28,7 @@ export const ui = {
     demo: 'Demo',
     moreLinks: 'Mais links',
     cv: 'Currículo',
+    cvSoon: 'Em breve',
     paper: 'Artigo',
     paperDoi: 'DOI',
     paperData: 'Dados',
@@ -56,6 +57,7 @@ export const ui = {
       copy: 'Copiar texto',
       copied: 'Copiado!',
     },
+    cvDoc: { summary: 'Resumo', skills: 'Competências', experience: 'Experiência', publications: 'Publicações', projects: 'Projetos', education: 'Formação', awards: 'Prêmios e idiomas', present: 'atual', languages: 'Idiomas' },
     months: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
     activity: {
       title: 'Atividade no GitHub',
@@ -98,6 +100,7 @@ export const ui = {
     demo: 'Demo',
     moreLinks: 'More links',
     cv: 'Résumé',
+    cvSoon: 'Coming soon',
     paper: 'Paper',
     paperDoi: 'DOI',
     paperData: 'Data',
@@ -126,6 +129,7 @@ export const ui = {
       copy: 'Copy text',
       copied: 'Copied!',
     },
+    cvDoc: { summary: 'Summary', skills: 'Skills', experience: 'Experience', publications: 'Publications', projects: 'Projects', education: 'Education', awards: 'Awards & languages', present: 'present', languages: 'Languages' },
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     activity: {
       title: 'GitHub activity',

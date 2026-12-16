@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs';
-import type { L, Lang } from './types';
+import type { L } from './types';
 
 export const profile = {
   name: 'Nathalia Barbosa',
   email: 'nathaliaferdab@gmail.com',
-  avatar: 'https://avatars.githubusercontent.com/u/74332487?v=4',
+  avatar: '/avatar.jpg',
   location: {
     pt: 'Recife, PE, Brasil',
     en: 'Recife, PE, Brazil',
@@ -35,6 +35,10 @@ export const profile = {
       "When I'm away from the computer, I'm usually playing Pokémon, tinkering with a Nintendo console (homebrew is always a good excuse) or reading something.",
     ],
   } satisfies L<string[]>,
+  spoken: {
+    pt: 'Português (nativo), Inglês (profissional pleno), Alemão (básico)',
+    en: 'Portuguese (native), English (full professional), German (elementary)',
+  } satisfies L,
   links: {
     github: 'https://github.com/nathaliafab',
     linkedin: 'https://www.linkedin.com/in/nathaliafab',
@@ -47,6 +51,11 @@ export const profile = {
 /** E-mail em base64: não aparece em texto puro no HTML (um script o decodifica no navegador). */
 export const emailB64 = btoa(profile.email);
 
-/** Currículo: coloque public/cv-pt.pdf e/ou public/cv-en.pdf (ou só public/cv.pdf). Sem arquivo, o botão não aparece. */
-export const cvUrl = (lang: Lang) =>
-  [`/cv-${lang}.pdf`, '/cv.pdf'].find((u) => existsSync(`public${u}`)) ?? null;
+/** Currículos em PDF (public/cv-pt.pdf e public/cv-en.pdf, gerados por `npm run cv`). `ready` = o arquivo existe. */
+export const cvFiles = (['pt', 'en'] as const).map((l) => ({
+  lang: l,
+  short: l.toUpperCase(),
+  name: l === 'pt' ? 'Português' : 'English',
+  url: `/cv-${l}.pdf`,
+  ready: existsSync(`public/cv-${l}.pdf`),
+}));

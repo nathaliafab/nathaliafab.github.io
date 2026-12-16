@@ -28,6 +28,8 @@ export interface Project {
   image: ImageMetadata;
   description: L;
   tags: string[];
+  /** true = entra no currículo em PDF */
+  cv?: boolean;
   /** Contexto (hackathon, disciplina...) */
   context?: L;
   links: { repo: string; demo?: string; /** Segundo repositório, quando o projeto tem dois */ repo2?: { label: string; url: string }; /** Segunda demo, quando o projeto tem duas */ demo2?: { label: string; url: string } };
@@ -68,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     id: 'peneiria',
+    cv: true,
     name: 'peneir.IA',
     year: '2026',
     image: peneiria,
@@ -94,6 +97,7 @@ export const projects: Project[] = [
   },
   {
     id: 'agenterevisa',
+    cv: true,
     name: 'AgenteRevisa',
     year: '2026',
     image: agenterevisa,

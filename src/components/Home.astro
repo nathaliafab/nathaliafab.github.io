@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { Lang } from '../data/types';
-import { profile, cvUrl } from '../data/profile';
+import { profile } from '../data/profile';
 import { projects, projectName } from '../data/projects';
 import { papers, awards } from '../data/papers';
 import { education } from '../data/education';
@@ -13,13 +13,13 @@ import SocialLinks from './SocialLinks.astro';
 import StackGrid from './StackGrid.astro';
 import ProjectCard from './ProjectCard.astro';
 import Contact from './Contact.astro';
+import CvButton from './CvButton.astro';
 import GitHubActivity from './GitHubActivity.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = t(lang);
 
-const cv = cvUrl(lang);
 const posts = (await getPosts()).slice(0, 3);
 const allTags = [...new Set(projects.flatMap((p) => p.tags))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 const related = (e: (typeof events)[number]) => projects.find((p) => p.id === e.project);
@@ -49,7 +49,6 @@ const sortedEvents = [...events].sort((a, b) => b.date.localeCompare(a.date));
         <a href={`${localePath('/', lang)}#about`}>{ui.nav.about}</a>
         <a href={`${localePath('/', lang)}#projects`}>{ui.cta.projects}</a>
         <a href={`${localePath('/', lang)}#contact`}>{ui.cta.contact}</a>
-        {cv && <a href={cv} target="_blank" rel="noopener">{ui.cv}</a>}
       </div>
     </div>
   </section>
@@ -57,11 +56,12 @@ const sortedEvents = [...events].sort((a, b) => b.date.localeCompare(a.date));
   <Section id="about" title={ui.sections.about}>
     <div class="card about-card">
       <div class="about-side">
-        <img class="avatar" src={profile.avatar} alt="" width="144" height="144" loading="lazy" referrerpolicy="no-referrer" />
+        <img class="avatar" src={profile.avatar} alt="" width="144" height="144" loading="lazy" />
         <picture class="sprite-wrap side"><source media="(prefers-reduced-motion: reduce)" srcset="/pokemon/hoppip.png" /><img class="sprite side" data-roll src="/pokemon/hoppip.gif" alt="" width="56" height="56" /></picture>
       </div>
       <div class="prose">
         {profile.about[lang].map((p) => <p>{p}</p>)}
+        <p class="card-links"><CvButton lang={lang} /></p>
       </div>
     </div>
   </Section>

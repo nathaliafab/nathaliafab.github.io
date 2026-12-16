@@ -1,15 +1,15 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { Lang } from '../data/types';
-import { profile, emailB64, cvUrl } from '../data/profile';
+import { profile, emailB64 } from '../data/profile';
 import { t } from '../i18n/ui';
 import Section from './Section.astro';
+import CvButton from './CvButton.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = t(lang);
 
-const cv = cvUrl(lang);
 const items = [
   { key: 'email', label: '', href: '#contact', icon: 'lucide:mail' },
   { key: 'linkedin', label: 'linkedin.com/in/nathaliafab', href: profile.links.linkedin, icon: 'fa6-brands:linkedin-in' },
@@ -31,16 +31,6 @@ const items = [
         </li>
       ))
     }
-    {
-      cv && (
-        <li>
-          <a href={cv} target="_blank" rel="noopener" download>
-            <Icon name="lucide:file-down" aria-hidden="true" />
-            <span class="contact-kind">{ui.cv}</span>
-            <span class="contact-label">PDF</span>
-          </a>
-        </li>
-      )
-    }
+    <li class="contact-cv"><CvButton lang={lang} /></li>
   </ul>
 </Section>

@@ -1,0 +1,167 @@
+---
+import '@fontsource/press-start-2p';
+import '@fontsource/dotgothic16';
+import { Icon } from 'astro-icon/components';
+import type { Lang } from '../data/types';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { papers, awards } from '../data/papers';
+import { education } from '../data/education';
+import { experience } from '../data/experience';
+import { rows } from '../data/stack';
+import { t, formatMonth } from '../i18n/ui';
+
+// Página de impressão: `npm run cv` abre esta página num Chrome/Edge sem interface e salva o PDF.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = (k: keyof ReturnType<typeof t>['cvDoc']) => t(lang).cvDoc[k];
+
+const range = (start: string, end?: string) => `${formatMonth(start, lang)} – ${end ? formatMonth(end, lang) : T('present')}`;
+const picked = projects.filter((p) => p.cv);
+const strip = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const contact = [
+  { icon: 'simple-icons:gmail', text: profile.email, href: `mailto:${profile.email}` },
+  { icon: 'fa6-brands:linkedin-in', text: strip(profile.links.linkedin), href: profile.links.linkedin },
+  { icon: 'fa6-brands:github', text: strip(profile.links.github), href: profile.links.github },
+  { icon: 'lucide:map-pin', text: profile.location[lang] },
+];
+const name = (p: (typeof projects)[number]) => (typeof p.name === 'string' ? p.name : p.name[lang]);
+const projectUrl = (p: (typeof projects)[number]) => p.links.repo;
+---
+
+<!doctype html>
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{profile.name} | CV</title>
+    <style is:global>
+      :root { --ink: #181820; --soft: #8a9478; --muted: #475040; --box: #f8fff0; --box-2: #e0efcf; --accent: #c4302b; --grass: #8ad54a; }
+      @page { size: A4; margin: 10mm 12mm; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { font-family: 'DotGothic16', 'Courier New', monospace; font-size: 9.5pt; line-height: 1.3; color: var(--ink); background: #fff; }
+      a { color: inherit; text-decoration: none; }
+      ul { list-style: none; }
+
+      .cv-head { padding-bottom: 3mm; border-bottom: 0.7mm solid var(--ink); }
+      .cv-head h1 { font-family: 'Press Start 2P', monospace; font-size: 17pt; line-height: 1.25; font-weight: 400; }
+      .cv-headline { margin-top: 2mm; font-size: 10.5pt; color: var(--accent); }
+      .cv-contact { display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin-top: 2.2mm; font-size: 9pt; color: var(--muted); }
+      .cv-contact span { display: inline-flex; align-items: center; gap: 1.4mm; }
+      .cv-contact svg { width: 3.4mm; height: 3.4mm; color: var(--ink); flex: none; }
+
+      .cv-sec { margin-top: 3.6mm; }
+      .cv-sec h2 { font-family: 'Press Start 2P', monospace; font-size: 7pt; line-height: 1.5; font-weight: 400; text-transform: uppercase; color: var(--ink); padding-bottom: 1mm; border-bottom: 0.3mm solid var(--soft); margin-bottom: 2mm; break-after: avoid; }
+
+      .cv-skill { margin-bottom: 1mm; }
+      .cv-skill b { font-weight: 400; color: var(--accent); }
+
+      .org { margin-bottom: 2.6mm; }
+      .org-head { break-after: avoid; }
+      .role { break-inside: avoid; }
+      .org-head { display: flex; justify-content: space-between; gap: 4mm; font-size: 11pt; }
+      .org-head .place { color: var(--muted); font-size: 9.4pt; }
+      .role { margin-top: 0.8mm; }
+      .role-head { display: flex; justify-content: space-between; gap: 4mm; color: var(--accent); }
+      .role-head .when { color: var(--muted); font-size: 9.4pt; white-space: nowrap; }
+      .role ul { margin-top: 0.8mm; }
+      .role li { position: relative; padding-left: 4mm; margin-bottom: 0.7mm; }
+      .role li::before { content: ''; position: absolute; left: 0.4mm; top: 1.7mm; width: 1.5mm; height: 1.5mm; background: var(--ink); }
+
+      .item { break-inside: avoid; margin-bottom: 2mm; }
+      .item .title { display: flex; justify-content: space-between; gap: 4mm; }
+      .item .title .when, .item .link { color: var(--muted); font-size: 9.4pt; }
+      .item .sub { color: var(--muted); }
+      .authors strong { font-weight: 400; background: var(--box-2); padding: 0 0.8mm; }
+      .awards li { position: relative; padding-left: 4mm; margin-bottom: 0.7mm; }
+      .awards li::before { content: ''; position: absolute; left: 0.4mm; top: 1.7mm; width: 1.5mm; height: 1.5mm; background: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <header class="cv-head">
+      <h1>{profile.name}</h1>
+      <p class="cv-headline">{profile.role[lang]}</p>
+      <p class="cv-contact">
+        {contact.map((c) => <span><Icon name={c.icon} aria-hidden="true" />{c.href ? <a href={c.href}>{c.text}</a> : c.text}</span>)}
+      </p>
+    </header>
+
+    <section class="cv-sec">
+      <h2>{T('summary')}</h2>
+      <p>{profile.description[lang]}</p>
+    </section>
+
+    <section class="cv-sec">
+      <h2>{T('skills')}</h2>
+      {rows.map((r) => <p class="cv-skill"><b>{r.title[lang]}:</b> {r.names.join(', ')}</p>)}
+    </section>
+
+    {experience.length > 0 && (
+    <section class="cv-sec">
+      <h2>{T('experience')}</h2>
+      {
+        experience.map((o) => (
+          <div class="org">
+            <p class="org-head"><span>{o.org}</span>{o.place && <span class="place">{o.place}</span>}</p>
+            {o.roles.map((r) => (
+              <div class="role">
+                <p class="role-head"><span>{r.title}</span><span class="when">{range(r.start, r.end)}</span></p>
+                <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </section>
+    )}
+
+    <section class="cv-sec">
+      <h2>{T('publications')}</h2>
+      {
+        papers.map((p) => (
+          <div class="item">
+            <p class="title"><span>{p.title[lang]}</span><span class="when">{p.year}</span></p>
+            <p class="sub authors">{p.authors.map((a, i) => <Fragment>{i > 0 && ', '}{a === profile.name ? <strong>{a}</strong> : a}</Fragment>)}</p>
+            <p class="sub">{p.venue[lang]}</p>
+            {p.links.doi && <p class="link">{strip(p.links.doi)}</p>}
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="cv-sec">
+      <h2>{T('projects')}</h2>
+      {
+        picked.map((p) => (
+          <div class="item">
+            <p class="title"><span>{name(p)}</span><span class="when">{p.year}</span></p>
+            <p>{p.description[lang]}</p>
+            <p class="link">{strip(projectUrl(p))}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="cv-sec">
+      <h2>{T('education')}</h2>
+      {
+        education.map((e) => (
+          <div class="item">
+            <p class="title"><span>{e.degree[lang]}</span><span class="when">{[e.start.slice(0, 4), e.end ? e.end.slice(0, 4) : T('present')].filter((y, i, a) => a.indexOf(y) === i).join(' – ')}</span></p>
+            <p class="sub">{e.school[lang]}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="cv-sec">
+      <h2>{T('awards')}</h2>
+      <ul class="awards">
+        {awards.map((a) => <li>{a.title[lang]}, {a.detail[lang]}</li>)}
+      </ul>
+      <p class="cv-skill" style="margin-top:1.5mm"><b>{T('languages')}:</b> {profile.spoken[lang]}</p>
+    </section>
+  </body>
+</html>

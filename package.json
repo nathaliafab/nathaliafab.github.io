@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "cv": "astro build && node scripts/generate-cv.mjs",
+    "linkedin": "node scripts/import-linkedin.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
