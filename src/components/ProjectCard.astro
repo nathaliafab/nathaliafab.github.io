@@ -26,6 +26,7 @@ const extras = Object.entries(gallery)
   .map(([path, mod]) => ({ src: mod.default, caption: caption(path) }));
 
 const slides = [{ src: project.image, caption: `${ui.projectCover} ${name}` }, ...extras];
+const extraLinks = [project.links.repo2, project.links.demo2].filter((l) => l !== undefined);
 const dialogId = `dialog-${project.id}`;
 ---
 
@@ -55,19 +56,9 @@ const dialogId = `dialog-${project.id}`;
       <a class="btn" href={project.links.repo} target="_blank" rel="noopener">
         <Icon name="fa6-brands:github" aria-hidden="true" /> {ui.code}
       </a>
-      {project.links.repo2 && (
-        <a class="btn" href={project.links.repo2.url} target="_blank" rel="noopener">
-          <Icon name="fa6-brands:github" aria-hidden="true" /> {project.links.repo2.label}
-        </a>
-      )}
       {project.links.demo && (
         <a class="btn" href={project.links.demo} target="_blank" rel="noopener">
           <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {ui.demo}
-        </a>
-      )}
-      {project.links.demo2 && (
-        <a class="btn" href={project.links.demo2.url} target="_blank" rel="noopener">
-          <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {project.links.demo2.label}
         </a>
       )}
     </p>
@@ -132,22 +123,26 @@ const dialogId = `dialog-${project.id}`;
           <a class="btn primary" href={project.links.repo} target="_blank" rel="noopener">
             <Icon name="fa6-brands:github" aria-hidden="true" /> {ui.code}
           </a>
-          {project.links.repo2 && (
-            <a class="btn" href={project.links.repo2.url} target="_blank" rel="noopener">
-              <Icon name="fa6-brands:github" aria-hidden="true" /> {project.links.repo2.label}
-            </a>
-          )}
           {project.links.demo && (
             <a class="btn" href={project.links.demo} target="_blank" rel="noopener">
               <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {ui.demo}
             </a>
           )}
-          {project.links.demo2 && (
-            <a class="btn" href={project.links.demo2.url} target="_blank" rel="noopener">
-              <Icon name="lucide:arrow-up-right" aria-hidden="true" /> {project.links.demo2.label}
-            </a>
-          )}
         </p>
+        {extraLinks.length > 0 && (
+          <>
+            <p class="link-list-title">{ui.moreLinks}</p>
+            <ul class="link-list">
+              {extraLinks.map((l) => (
+                <li>
+                  <a href={l.url} target="_blank" rel="noopener">
+                    <Icon name="lucide:link" aria-hidden="true" /> {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </div>
   </dialog>

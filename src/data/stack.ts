@@ -107,3 +107,10 @@ export const stack: StackGroup[] = [
     ],
   },
 ];
+
+export const rows: { title: L; names: string[] }[] = [
+  { title: { pt: 'IA e LLMs', en: 'AI & LLMs' }, names: ['LangGraph', 'LangChain', 'OpenAI', 'Ollama', 'Gemini', 'OpenRouter', 'Claude Code', 'Prompt Engineering'] },
+  { title: { pt: 'Backend e dados', en: 'Backend & data' }, names: ['FastAPI', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'Supabase', 'Node.js', 'NestJS', 'Prisma', 'Django', 'SQLite'] },
+  { title: { pt: 'Linguagens', en: 'Languages' }, names: ['Python', 'TypeScript', 'JavaScript', 'Java', 'C++'] },
+  { title: { pt: 'DevOps e qualidade', en: 'DevOps & quality' }, names: ['Docker', 'Git', 'GitHub Actions', 'Linux', 'pytest'] },
+];
