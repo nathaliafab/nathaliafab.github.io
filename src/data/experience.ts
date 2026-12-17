@@ -12,11 +12,11 @@ interface Position {
 
 const imported = import.meta.glob<Position[]>('./linkedin.json', { eager: true, import: 'default' });
 
-/** "• a\n• b" -> ['a', 'b']; texto corrido sem marcadores vira um item só. */
+/** "• a • b" ou "• a\n• b" -> ['a', 'b'] (o LinkedIn exporta os marcadores na mesma linha); texto corrido sem marcadores vira um item só. */
 const toBullets = (text: string) =>
   text
-    .split(/\r?\n/)
-    .map((l) => l.replace(/^\s*[•\-*]\s*/, '').trim())
+    .split(/\r?\n|\s*•\s*/)
+    .map((l) => l.replace(/^\s*[-*]\s+/, '').trim())
     .filter(Boolean);
 
 /** Cargos agrupados por empresa, na ordem do LinkedIn. */

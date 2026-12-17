@@ -25,7 +25,7 @@ Cada texto tem uma versão `pt` e outra `en`. Para criar ou ajustar algo, copie 
 
 ### Currículo em PDF
 
-O currículo (português e inglês) é gerado a partir dos mesmos dados do site, com o mesmo visual. As páginas de impressão ficam em `src/components/Cv.astro` (`/cv` e `/pt/cv`, fora do sitemap) e os botões de download ficam ativos quando os arquivos `public/cv-pt.pdf` e `public/cv-en.pdf` existem (sem eles, cada metade do botão aparece cinza e desabilitada).
+O currículo (só em inglês) é gerado a partir dos mesmos dados do site, com o mesmo visual. As páginas de impressão ficam em `src/components/Cv.astro` (`/cv`, fora do sitemap) e o botão de download fica ativo quando `public/cv-en.pdf` existe (sem ele, o botão aparece cinza e desabilitado).
 
 **Gerar os PDFs** (precisa de Chrome ou Edge instalado; se não for achado, defina `CHROME_PATH`):
 
@@ -33,7 +33,7 @@ O currículo (português e inglês) é gerado a partir dos mesmos dados do site,
 npm run cv
 ```
 
-Isso faz o build, abre `/pt/cv` e `/cv` num navegador sem interface e salva os PDFs em `public/`. Os PDFs são arquivos gerados e commitados: mexeu em perfil, stack, projetos, formação, artigos ou no LinkedIn, rode `npm run cv` de novo e commite os dois.
+Isso faz o build, abre `/cv` num navegador sem interface e salva o PDF em `public/`. O PDF é um arquivo gerado e commitado: mexeu em perfil, stack, projetos, formação, artigos ou no LinkedIn, rode `npm run cv` de novo e commite.
 
 **De onde vêm os dados**
 
@@ -52,9 +52,9 @@ Ou seja, não há texto duplicado: mexeu no site, o currículo acompanha.
 1. LinkedIn → Configurações → Privacidade de dados → **Obter uma cópia dos seus dados** → escolha a **primeira opção** (arquivo de dados maior) → *Solicitar arquivo*. Não adianta marcar só "Perfil": ele gera apenas o `Profile.csv`, sem os cargos. O arquivo maior pode demorar horas, e o LinkedIn limita a frequência dos pedidos.
 2. Baixe o `.zip` do e-mail e extraia (o arquivo que importa é `Positions.csv`).
 3. Rode `npm run linkedin -- caminho/para/Positions.csv` (atualiza `src/data/linkedin.json` e lista os cargos lidos) e depois `npm run cv`.
-4. Commite `src/data/linkedin.json`, `public/cv-pt.pdf` e `public/cv-en.pdf`.
+4. Commite `src/data/linkedin.json`, `public/cv-en.pdf`.
 
-A experiência do currículo vem **só** do LinkedIn, sem nada escrito à mão: o texto sai exatamente como está no seu perfil, e nos dois PDFs (o do português também). O nome da empresa é cortado no primeiro " - " (ex.: "CNPq - Conselho Nacional…" vira "CNPq"). Para o PDF em português ter a experiência em português, o perfil do LinkedIn precisa estar em português.
+A experiência do currículo vem **só** do LinkedIn, sem nada escrito à mão: o texto sai exatamente como está no seu perfil (o currículo é só em inglês, então o perfil do LinkedIn deve estar em inglês). O nome da empresa é cortado no primeiro " - " (ex.: "CNPq - Conselho Nacional…" vira "CNPq").
 
 ### Blog
 
