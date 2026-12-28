@@ -49,6 +49,29 @@ export const papers: Paper[] = [
       doi: 'https://doi.org/10.5753/sast.2025.13826',
     },
   },
+  {
+    id: 'genai-whitepaper-2023',
+    title: {
+      pt: 'Exploring the intersection of Generative AI and Software Development',
+      en: 'Exploring the intersection of Generative AI and Software Development',
+    },
+    authors: [
+      'Filipe Calegario',
+      'Vanilson Burégio',
+      'Francisco Erivaldo',
+      'Daniel Moraes Costa Andrade',
+      'Kailane Felix',
+      'Nathalia Barbosa',
+      'Pedro Lucas da Silva Lucena',
+      'César França',
+    ],
+    venue: { pt: 'arXiv:2312.14262 [cs.SE] (whitepaper)', en: 'arXiv:2312.14262 [cs.SE] (whitepaper)' },
+    year: '2023',
+    links: {
+      paper: 'https://arxiv.org/abs/2312.14262',
+      doi: 'https://doi.org/10.48550/arXiv.2312.14262',
+    },
+  },
 ];
 
 export interface Award {

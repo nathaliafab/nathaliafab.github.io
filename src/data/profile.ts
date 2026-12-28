@@ -51,11 +51,5 @@ export const profile = {
 /** E-mail em base64: não aparece em texto puro no HTML (um script o decodifica no navegador). */
 export const emailB64 = btoa(profile.email);
 
-/** Currículos em PDF (public/cv-pt.pdf e public/cv-en.pdf, gerados por `npm run cv`). `ready` = o arquivo existe. */
-export const cvFiles = (['pt', 'en'] as const).map((l) => ({
-  lang: l,
-  short: l.toUpperCase(),
-  name: l === 'pt' ? 'Português' : 'English',
-  url: `/cv-${l}.pdf`,
-  ready: existsSync(`public/cv-${l}.pdf`),
-}));
+/** Currículo em PDF, só em inglês (public/cv-en.pdf, gerado por `npm run cv`). `ready` = o arquivo existe. */
+export const cvFile = { url: '/cv-en.pdf', ready: existsSync('public/cv-en.pdf') };

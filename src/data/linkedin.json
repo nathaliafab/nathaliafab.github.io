@@ -1,0 +1,56 @@
+[
+  {
+    "company": "INES.IA",
+    "title": "Researcher",
+    "location": "",
+    "start": "2026-02",
+    "description": "I research AI applied to Software Engineering (AI4SE), focusing on code quality and testing. I investigate how LLMs and AI agents can detect semantic merge conflicts and automatically generate unit tests, reducing manual review and testing effort. Published an extended version of our award-winning SAST/CBSoft 2025 paper in JSERD."
+  },
+  {
+    "company": "CRIAR",
+    "title": "Software Engineer",
+    "location": "Recife, Pernambuco, Brasil",
+    "start": "2025-11",
+    "description": "• Lead development of an LLM-as-a-judge framework that evaluates model output quality for internationalization (i18n), providing a reliable metric to validate changes before production • Improved resilience of LLM calls by adding multi-provider support (OpenRouter, Ollama, OpenAI) and timeouts with exponential backoff • Designed APIs with Python, FastAPI, and Pydantic, with SQLAlchemy/Alembic data modeling and migrations, strict data validation, and a focus on microservice scalability • Shipped new features for the core LLM-based application, backed by unit and integration tests • Standardized deployments across development and production by containerizing AI applications with Docker • Raise code quality by mentoring teammates and conducting thorough Pull Request reviews"
+  },
+  {
+    "company": "CRIAR",
+    "title": "Software Engineer Intern",
+    "location": "Recife, PE",
+    "start": "2025-03",
+    "end": "2025-11",
+    "description": "• Built from scratch a web app that generates summaries and study notes from video lessons, integrating OpenAI and Ollama • Enabled long-video processing through data chunking and cut runtime and token consumption with prompt engineering • Created the app's first test suite and CI/CD pipeline, with static analysis (Ruff, mypy), tests, and security scanning (Bandit, Trivy), reducing the risk of regressions and vulnerabilities • Delivered in an agile team using Git Flow and continuous integration"
+  },
+  {
+    "company": "CNPq - Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+    "title": "AI4SE Researcher (LLMs & Automated Testing)",
+    "location": "Recife, PE",
+    "start": "2023-09",
+    "end": "2025-08",
+    "description": "• Developed a Python tool that uses LLMs to automatically generate JUnit tests and detect semantic merge conflicts • The research became my Bachelor's thesis and a paper that won the Distinguished Paper Award at SAST/CBSoft 2025, presented at CBSoft in Recife, with an invitation to ICSE 2026 • Published an extended version of the work in JSERD"
+  },
+  {
+    "company": "Visagio",
+    "title": "Developer at Rocket Lab Dev/UX",
+    "location": "Recife, Pernambuco, Brasil",
+    "start": "2023-08",
+    "end": "2023-10",
+    "description": "Built a full-stack web app for managing employee performance indicators and goals (React, NestJS, Prisma), with authentication and authorization, in a cross-functional Scrum team."
+  },
+  {
+    "company": "CESAR",
+    "title": "Researcher for the \"Generative AI Applied to Software Development\" project",
+    "location": "Recife, Pernambuco, Brasil",
+    "start": "2023-05",
+    "end": "2023-07",
+    "description": "Research project exploring how LLMs can speed up software delivery and reduce costs. • Experimented with generative AI techniques for software development • Applied AI to requirements gathering and test suite creation • Authored a whitepaper • Worked with Kanban"
+  },
+  {
+    "company": "FACEPE - Fundação de Amparo à Ciência e Tecnologia do Estado de Pernambuco",
+    "title": "Scientific research project: \"Development of a RISC-V Processor Prototype on FPGA\"",
+    "location": "Recife, PE",
+    "start": "2022-08",
+    "end": "2023-07",
+    "description": "Research project to build a RISC-V processor (RV32I, five-stage pipeline) in SystemVerilog, proposing a methodology to take a system validated in simulation to physical reconfigurable hardware (FPGA). • Studied the RISC-V ISA specification • Wrote a Python script to translate assembly instructions to binary • Developed the processor in SystemVerilog, using ModelSim and Quartus • The project was used in the \"Hardware Infrastructure\" course at CIn-UFPE for many years"
+  }
+]

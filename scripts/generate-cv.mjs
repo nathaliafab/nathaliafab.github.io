@@ -1,5 +1,5 @@
-// Gera public/cv-pt.pdf e public/cv-en.pdf a partir das páginas /pt/cv e /cv do site.
-// Uso: npm run cv   (faz o build, serve a pasta dist e imprime cada página num Chrome/Edge sem interface)
+// Gera public/cv-en.pdf a partir da página /cv do site.
+// Uso: npm run cv   (faz o build, serve a pasta dist e imprime a página num Chrome/Edge sem interface)
 import { createServer } from 'node:http';
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
@@ -40,7 +40,7 @@ mkdirSync('public', { recursive: true });
 // Perfil temporário: sem isso, um Chrome/Edge já aberto intercepta o comando e nenhum PDF é gerado
 const profile = mkdtempSync(join(tmpdir(), 'cv-browser-'));
 try {
-  for (const [lang, path] of [['pt', '/pt/cv/'], ['en', '/cv/']]) {
+  for (const [lang, path] of [['en', '/cv/']]) {
     const out = `public/cv-${lang}.pdf`;
     rmSync(out, { force: true });
     const child = spawn(browser, [

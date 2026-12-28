@@ -1,26 +1,24 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { Lang } from '../data/types';
-import { cvFiles } from '../data/profile';
+import { cvFile } from '../data/profile';
 import { t } from '../i18n/ui';
 
-// Botão dividido: cada metade baixa o currículo de um idioma. Sem o PDF em public/, a metade fica desabilitada.
+// Currículo só em inglês. Sem o PDF em public/, o botão fica desabilitado.
 interface Props { lang: Lang }
 const ui = t(Astro.props.lang);
 ---
 
 <div class="cv-split" role="group" aria-label={ui.cv}>
   {
-    cvFiles.map((c) =>
-      c.ready ? (
-        <a href={c.url} target="_blank" rel="noopener" download aria-label={`${ui.cv} PDF, ${c.name}`}>
-          <Icon name="lucide:download" aria-hidden="true" /> {ui.cv} {c.short}
-        </a>
-      ) : (
-        <span class="disabled" aria-disabled="true" title={ui.cvSoon}>
-          <Icon name="lucide:download" aria-hidden="true" /> {ui.cv} {c.short}
-        </span>
-      ),
+    cvFile.ready ? (
+      <a href={cvFile.url} target="_blank" rel="noopener" download aria-label={`${ui.cv} PDF, English`}>
+        <Icon name="lucide:download" aria-hidden="true" /> {ui.cv} EN
+      </a>
+    ) : (
+      <span class="disabled" aria-disabled="true" title={ui.cvSoon}>
+        <Icon name="lucide:download" aria-hidden="true" /> {ui.cv} EN
+      </span>
     )
   }
 </div>
